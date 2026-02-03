@@ -7,22 +7,38 @@ use CodeIgniter\HTTP\RedirectResponse;
 
 class Auth extends BaseController
 {
-    public function login()
-    {
-        if ($this->request->getMethod() === 'post') {
-            $model = new User();
-            $email = $this->request->getPost('email');
-            $password = $this->request->getPost('password');
-            $user = $model->where('email', $email)->first();
-
-            if ($user && $model->verifyPassword($password, $user['password'])) {
-                session()->set(['user_id' => $user['id'], 'role' => $user['role']]);
-                return $this->redirectBasedOnRole();
-            }
-            return redirect()->back()->with('error', 'Email atau password salah');
-        }
+public function login()
+{
+    if ($this->request->getMethod(true) !== 'POST') {
         return view('auth/login');
     }
+
+    $email    = $this->request->getPost('email');
+    $password = $this->request->getPost('password');
+
+    $model = new User();
+    $user  = $model->where('email', $email)->first();
+
+    if ($user && $model->verifyPassword($password, $user['password'])) {
+        // Set session
+        session()->set([
+            'user_id'   => $user['id'],
+            'role'      => $user['role'],
+            'is_logged_in' => true  // tambahan untuk mudah cek login
+        ]);
+
+        // Regenerate session ID (keamanan tambahan)
+        session()->regenerate();
+
+        // Redirect ke dashboard sesuai role
+        return $this->redirectBasedOnRole();
+    }
+
+    // Gagal → kembali ke login dengan pesan
+    return redirect()->back()
+        ->withInput()
+        ->with('error', 'Email atau password salah');
+}
 
 public function register()
 {
