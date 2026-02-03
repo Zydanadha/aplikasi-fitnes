@@ -28,7 +28,7 @@ class Database extends Config
         'DSN'          => '',
         'hostname'     => 'localhost',
         'username'     => '',
-        'password'     => '',
+        'password'     => 'web_fitnes',
         'database'     => '',
         'DBDriver'     => 'MySQLi',
         'DBPrefix'     => '',

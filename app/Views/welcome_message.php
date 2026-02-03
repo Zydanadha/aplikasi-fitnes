@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Welcome to CodeIgniter 4!</title>
+    <title>Welcome to CodejsdhjshdjhsjIgniter 4!</title>
     <meta name="description" content="The small framework with powerful features">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" type="image/png" href="/favicon.ico">
@@ -32,7 +32,7 @@
             padding: .4rem 0 0;
         }
         .menu {
-            padding: .4rem 2rem;
+            padding: .4rem 2remm;
         }
         header ul {
             border-bottom: 1px solid rgba(242, 242, 242, 1);
