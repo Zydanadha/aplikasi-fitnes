@@ -10,12 +10,20 @@ class RoleFilter implements FilterInterface
 {
     public function before(RequestInterface $request, $arguments = null)
     {
-        if (!session()->has('user_id')) {
+        $session = session();
+
+        // Belum login
+        if (!$session->has('user_id') && !$session->has('logged_in')) {
             return redirect()->to('/login');
         }
-        if (!in_array(session()->get('role'), $arguments)) {
+
+        // Cek role
+        $userRole = $session->get('role');
+        if (empty($arguments) || !in_array($userRole, $arguments)) {
             return redirect()->to('/unauthorized');
         }
+
+        return null;
     }
 
     public function after(RequestInterface $request, ResponseInterface $response, $arguments = null)
